@@ -1,5 +1,12 @@
-# Abaikan folder desa
+# Abaikan folder desa, kecuali tema kustom mce_soputan
 desa/*
+!desa/themes/
+!desa/themes/mce_soputan/
+!desa/themes/mce_soputan/**
+
+# Abaikan arsip zip lokal
+git.zip
+mce_soputan.zip
 
 # Abaikan file
 *.log

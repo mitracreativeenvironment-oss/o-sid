@@ -1,0 +1,368 @@
+[
+	{
+        "judul":"Tampilkan Jadwal Shalat",
+        "key":"jshalat",
+        "value":"false",
+        "type":"select",
+        "keterangan":"Tampilkan Jadwal Shalat",
+        "options":{
+            "true":"Aktif",
+            "false":"Tidak Aktif"
+        },
+        "attributes": {
+            "class":"select2"
+        },
+        "readonly":false
+    },
+    {
+        "judul":"Kode Kota/Kab Untuk Jadwal Sholat",
+        "key":"kode_kota",
+        "value":"0305",
+        "placeholder":"Ganti dengan kode kota anda",
+        "type":"input-text",
+        "keterangan":"Masukkan kode kota/kabupaten untuk jadwal shalat (API MyQuran v2, contoh: 0305)",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"Font Tema",
+        "key":"fontcustom",
+        "value":"poppins",
+        "type":"select",
+        "keterangan":"Pilihan Jenis Font Untuk tampilan",
+        "options":{
+			"poppins":"Poppins",
+            "arial":"Arial",
+			"raleway":"Raleway"
+        },
+        "attributes": {
+            "class":"select2"
+        },
+        "readonly":false
+    },
+	{
+        "judul":"Warna Default Tema",
+        "key":"temacolor",
+        "value":"bluesky",
+        "type":"select",
+        "keterangan":"Tetapkan warna default tema",
+        "options":{
+            "bluesky":"Bluesky (Kombinasi Biru Laut & Cyan)",
+            "navy":"Navy (Kombinasi Biru & Hitam)",
+			"travel":"Travel (Kombinasi Warna Ungu & Orange)",
+			"viola":"Viola (Kombinasi Warna Ungu & Biru)",
+            "sunset":"Sunset (Kombinasi Warna Merah & Orange)",
+			"nature":"Nature (Kombinasi Warna Hijau)",
+			"village":"Village (Kombinasi Warna  Biru & Hijau)",
+			"sporty":"Sporty (Kombinasi Warna Biru & Pink)",
+			"vintage":"Vintage (Kombinasi Warna Cokelat & Kuning Klasik)"
+        },
+        "attributes": {
+            "class":"select2"
+        },
+        "readonly":false
+    },
+	{
+        "judul":"Kustom Sendiri Warna Tema",
+        "key":"customcolor",
+        "value":"false",
+        "type":"select",
+        "keterangan":"Aktifkan Kustom Sendiri Warna Tema",
+        "options":{
+            "true":"Aktif",
+            "false":"Tidak Aktif"
+        },
+        "attributes": {
+            "class":"select2"
+        },
+        "readonly":false
+    },
+	{
+        "judul":"Warna Utama Tema (Random)",
+        "key":"color1",
+        "value":"#0058a8",
+        "type":"color-picker",
+        "keterangan":"Kustom Sendiri Warna Utama Tema",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"Warna Kedua Tema (Random)",
+        "key":"color2",
+        "value":"#00a4bf",
+        "type":"color-picker",
+        "keterangan":"Kustom Sendiri Warna Kedua Tema",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"Warna Gelap Tema (Random)",
+        "key":"cdark",
+        "value":"#002946",
+        "type":"color-picker",
+        "keterangan":"Kustom Sendiri Warna Gelap Tema",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"Aktifkan Video Utama",
+        "key":"mainvideo",
+        "value":"false",
+        "type":"select",
+        "keterangan":"Aktifkan Video Utama",
+        "options":{
+            "true":"Aktif",
+            "false":"Tidak Aktif"
+        },
+        "attributes": {
+            "class":"select2"
+        },
+        "readonly":false
+    },
+	{
+        "judul":"ID Youtube Video Utama",
+        "key":"idyoutube",
+        "value":"",
+        "type":"input-text",
+        "keterangan":"Masukkan ID Youtube",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"Tampilkan Countdown/Hitung Mundur",
+        "key":"iscountdown",
+        "value":"false",
+        "type":"select",
+        "keterangan":"Tampilkan Countdown/Hitung Mundur",
+        "options":{
+            "true":"Aktif",
+            "false":"Tidak Aktif"
+        },
+        "attributes": {
+            "class":"select2"
+        },
+        "readonly":false
+    },
+	{
+        "judul":"Tanggal Target Countdown",
+        "key":"tanggal",
+        "value":"",
+        "type":"input-text",
+        "keterangan":"Contoh : 11 (Tanpa angka 0 didepan)",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"Bulan Target Countdown",
+        "key":"bulan",
+        "value":"",
+        "type":"input-text",
+        "keterangan":"Contoh : 4",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"Tahun Target Countdown",
+        "key":"tahun",
+        "value":"",
+        "type":"input-text",
+        "keterangan":"Contoh : 2024",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"Judul Countdown",
+        "key":"judul",
+        "value":"",
+        "type":"input-text",
+        "keterangan":"Contoh : Hari Raya Idul Fitri 1455 H",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"Deskripsi Countdown",
+        "key":"deskripsi",
+        "value":"",
+        "type":"input-text",
+        "keterangan":"Contoh : 11 April 2024",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"Aktifkan Banner",
+        "key":"banner_on",
+        "value":"false",
+        "type":"select",
+        "keterangan":"Aktifkan Banner",
+        "options":{
+            "true":"Aktif",
+            "false":"Tidak Aktif"
+        },
+        "attributes": {
+            "class":"select2"
+        },
+        "readonly":false
+    },
+	{
+        "judul":"Banner Bertema Nasional",
+        "key":"nasional",
+        "value":"false",
+        "type":"select",
+        "keterangan":"Aktifkan Jika Banner Bertema Nasional",
+        "options":{
+            "true":"Aktif",
+            "false":"Tidak Aktif"
+        },
+        "attributes": {
+            "class":"select2"
+        },
+        "readonly":false
+    },
+	{
+        "judul":"Banner Bertema Islami",
+        "key":"islami",
+        "value":"false",
+        "type":"select",
+        "keterangan":"Aktifkan Jika Banner Bertema Islami",
+        "options":{
+            "true":"Aktif",
+            "false":"Tidak Aktif"
+        },
+        "attributes": {
+            "class":"select2"
+        },
+        "readonly":false
+    },
+	{
+        "judul":"Ucapan Dari Pemerintah Desa",
+        "key":"pemerintah",
+        "value":"false",
+        "type":"select",
+        "keterangan":"Aktifkan Jika Banner merupakan ucapan dari Pemerintah Desa",
+        "options":{
+            "true":"Aktif",
+            "false":"Tidak Aktif"
+        },
+        "attributes": {
+            "class":"select2"
+        },
+        "readonly":false
+    },
+	{
+        "judul":"Intro Banner",
+        "key":"intro_banner",
+        "value":"",
+        "type":"input-text",
+        "keterangan":"Isi Intro Banner jika diperlukan",
+        "options": null,
+        "readonly":false
+    },
+    {
+        "judul":"Judul Banner",
+        "key":"judul_banner",
+        "value":"",
+        "type":"input-text",
+        "keterangan":"Masukkan Judul Banner",
+        "options": null,
+        "readonly":false
+    },
+    {
+        "judul":"Sub Judul/Deskripsi Banner",
+        "key":"sub_judul",
+        "type":"input-text",
+        "keterangan":"Masukkan Sub Judul/Deskripsi Banner jika diperlukan",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"Galeri Video",
+        "key":"galvideo",
+        "value":"false",
+        "type":"select",
+        "keterangan":"Aktifkan Galeri Video",
+        "options":{
+            "true":"Aktif",
+            "false":"Tidak Aktif"
+        },
+        "attributes": {
+            "class":"select2"
+        },
+        "readonly":false
+    },
+	{
+        "judul":"ID Youtube 1",
+        "key":"yt1",
+        "value":"",
+        "type":"input-text",
+        "keterangan":"Masukkan ID Youtube Pertama",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"ID Youtube 2",
+        "key":"yt2",
+        "value":"",
+        "type":"input-text",
+        "keterangan":"Masukkan ID Youtube Kedua",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"ID Youtube 3",
+        "key":"yt3",
+        "value":"",
+        "type":"input-text",
+        "keterangan":"Masukkan ID Youtube Ketiga",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"ID Youtube 4",
+        "key":"yt4",
+        "value":"",
+        "type":"input-text",
+        "keterangan":"Masukkan ID Youtube Keempat",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul":"Sambutan Pimpinan",
+        "key":"sambutan",
+        "type":"input-text",
+        "keterangan":"Masukkan kata sambutan dari pimpinan",
+        "options": null,
+        "readonly":false
+    },
+	{
+        "judul": "Jumlah Pembangunan Perhalaman",
+        "key": "jumlah_pembangunan_perhalaman",
+        "value": 10,
+        "type": "input-number",
+        "keterangan": "Jumlah pembangunan yang ditampilkan dalam satu halaman (OpenSID Premium)",
+        "options": null,
+        "attributes": {
+            "min": 1,
+            "max": 50,
+            "step": 1
+        },
+        "readonly": false,
+        "link": true,
+        "group": "Pembangunan"
+    },
+	{
+        "judul": "Jumlah Pengaduan Perhalaman",
+        "key": "jumlah_pengaduan_perhalaman",
+        "value": 10,
+        "type": "input-number",
+        "keterangan": "Jumlah pengaduan yang ditampilkan dalam satu halaman (OpenSID Premium)",
+        "options": null,
+        "attributes": {
+            "min": 1,
+            "max": 50,
+            "step": 1
+        },
+        "readonly": false,
+        "link": true,
+        "group": "Pengaduan"
+    }
+]

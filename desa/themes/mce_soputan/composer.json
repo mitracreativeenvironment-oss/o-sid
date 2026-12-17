@@ -1,0 +1,21 @@
+{
+    "name": "themes/mce_soputan",
+    "version": "1.0.0",
+    "type": "library",
+    "description": "Tema OpenSID mce_soputan oleh MCE (mitracreativeenvironment.com). Terinspirasi dari Gunung Soputan di Sulawesi Utara — melambangkan ketangguhan, keterbukaan pandangan, dan dinamisme pembangunan desa.",
+    "homepage": "https://mitracreativeenvironment.com",
+    "license": "GPL-3.0-or-later",
+    "keywords": [
+        "Themes",
+        "OpenSID",
+        "mce_soputan",
+        "MCE",
+        "Soputan"
+    ],
+    "authors": [
+        {
+            "name": "MCE (Mitra Creative Environment)",
+            "homepage": "https://mitracreativeenvironment.com"
+        }
+    ]
+}

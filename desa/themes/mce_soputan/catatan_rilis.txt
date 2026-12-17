@@ -1,0 +1,25 @@
+Tema mce_soputan
+Pengembang : MCE (Mitra Creative Environment) - https://mitracreativeenvironment.com
+
+Tentang & Filosofi Soputan
+--------------------------
+Soputan adalah nama gunung api aktif bertipe stratovolcano yang terletak di
+Kabupaten Minahasa Tenggara, Provinsi Sulawesi Utara, dengan ketinggian sekitar
+1.784 meter di atas permukaan laut (mdpl). Dalam tema mce_soputan, nama ini
+memiliki beberapa makna dan filosofi:
+1. Ketinggian Pandangan (Transparansi): Melambangkan keterbukaan informasi
+   publik desa yang jelas, terstruktur, dan mudah diakses masyarakat.
+2. Ketangguhan & Energi Dinamis: Mencerminkan layanan desa digital yang tangguh,
+   responsif terhadap perubahan, dan adaptif di berbagai perangkat.
+3. Kesuburan & Kemandirian Desa: Terinspirasi dari tanah vulkanik subur di
+   kawasan Minahasa sebagai simbol tumbuhnya potensi ekonomi, UMKM, dan
+   pembangunan desa yang berkelanjutan.
+
+Catatan Rilis Versi 1.0.0
+1. Penyesuaian identitas tema menjadi mce_soputan oleh MCE (mitracreativeenvironment.com).
+2. Pembaruan kompatibilitas template dengan OpenSID v2607.0.1 (namespace theme::, partials/vaksin/index.blade.php, commons/404.blade.php).
+3. Penyelarasan gaya visual Bluesky modern (header transparan gradien biru-cyan, grid menu layanan, kartu berita 2 kolom, dan sinkronisasi pengaturan tema Dashboard).
+4. Penghapusan komponen aktivasi/overlay statis dan tautan eksternal pengembang sebelumnya.
+
+Target OpenSID : v2607.0.1
+Lisensi        : GPL-3.0-or-later
