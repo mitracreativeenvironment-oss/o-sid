@@ -1,100 +1,73 @@
-<h1 align="center">Selamat datang di OpenSID! 👋</h1>
+# O-SID — Mitra Creative Environment
 
-![readme-image](https://user-images.githubusercontent.com/46939846/103254436-d5381f80-49b7-11eb-8c2b-99dc4c7de30b.png "OpenSID membantu penanggulangan COVID-19")
+Repository ini adalah implementasi dan pengembangan sistem informasi desa berbasis **[OpenSID](https://github.com/OpenSID/OpenSID)** yang dikelola oleh **Mitra Creative Environment** (`mitracreativeenvironment-oss/o-sid`), dilengkapi dengan tema kustom **`mce_soputan`** untuk kebutuhan portal desa modern, responsif, dan informatif (implementasi awal untuk **Desa Boyongpante**, Kec. Sinonsayang, Kab. Minahasa Selatan, Sulawesi Utara).
 
-### 🤔 Apa itu OpenSID?
+---
 
-[OpenSID](https://github.com/OpenSID/OpenSID) adalah Sistem Informasi Desa (SID) yang dikembangkan secara terbuka dan kolaboratif oleh komunitas yang peduli dengan SID.
+## Fitur & Kustomisasi Utama (`desa/themes/mce_soputan`)
 
-**SID diharapkan dapat membantu pemerintah desa dalam beberapa hal berikut:**
+- **Hero & Slider Interaktif**:
+  - Efek transisi cross-fade + scale/blur halus antar slide artikel, serta animasi gerak kontinu (*Ken Burns* + *ambient drift*) ketika data slider belum diisi.
+  - Ticker **Sekilas Info** terpasang di bagian atas hero dengan tampilan glassmorphism transparan.
+- **Header & Navigasi**:
+  - Header dock di bagian bawah hero saat awal dimuat dan otomatis menempel di atas (*sticky*) saat halaman digulir.
+  - Latar belakang header dan menu transparan (`backdrop-filter`) dengan animasi canvas **Node / Constellation**.
+- **Grid Ikon Fitur Dinamis**:
+  - Tersusun satu baris dengan slider **Flickity** otomatis dan tombol navigasi manual saat jumlah ikon melebihi lebar layar.
+  - Ikon otomatis tampil **hitam-putih (grayscale)** apabila menu/tautannya belum diaktifkan di OpenSID, dan berwarna penuh ketika menu aktif.
+- **Responsif Mobile**:
+  - Header mobile dilengkapi tombol menu drawer, tanggal/jam, cuaca, pencarian artikel, statistik pengunjung, pemilih warna tema, dan tautan login, serta navigasi bawah (*bottom bar*).
+- **Halaman 404 / Menu Belum Terdaftar**:
+  - Tampilan kartu error modern dengan ilustrasi SVG dan tombol navigasi cepat kembali ke beranda.
 
-- Menjadikan kantor desa lebih efisien dan efektif
-- Mendorong transparansi dan akuntabilitas pemerintah desa
-- Meningkatkan kualitas layanan publik
-- Memberikan akses informasi desa yang lebih baik bagi warga
+---
 
-> OpenSID bertujuan agar sebanyak mungkin desa di Indonesia dapat menerapkan sistem informasi untuk memajukan desa masing-masing..
+## Alur Pengelolaan Repository (Git)
 
-**Strategi pengembangan OpenSID adalah untuk:**
+Repository lokal ini terhubung dengan dua remote:
 
-- Memudahkan pengguna memperoleh SID secara bebas, tanpa birokrasi
-- Memudahkan pengguna menyerap rilis SID terbaru
-- Memungkinkan pegiat SID berkontribusi langsung pada _source code_ aplikasi SID
+| Remote | URL | Fungsi |
+| :--- | :--- | :--- |
+| `origin` | `git@github.com-osid:mitracreativeenvironment-oss/o-sid.git` | Repository utama yang dikelola (**Mitra Creative Environment**) |
+| `upstream` | `https://github.com/OpenSID/OpenSID.git` | Repository resmi **OpenSID** untuk mengambil pembaruan inti |
 
-**OpenSID dikelola di GitHub untuk:**
+### 1. Menyimpan Perubahan ke GitHub (`origin`)
+```powershell
+git add .
+git commit -m "Deskripsi perubahan"
+git push origin umum
+```
 
-- Mencatat seluruh perubahan yang dilakukan
-- Memungkinkan pengembalian ke revisi sebelumnya jika diperlukan
-- Mempermudah kolaborasi antar pegiat SID dan dengan desa-desa pendamping
-- Menyediakan _backup_ daring _source code_ SID yang dapat diakses kapan saja
+### 2. Mengambil Pembaruan dari OpenSID Asli (`upstream`)
+```powershell
+git fetch upstream
+git merge upstream/umum
+git push origin umum
+```
 
-## 📃 PEDOMAN PENGGUNAAN
+### 3. Kebijakan `.gitignore`
+Folder `desa/*` diabaikan agar konfigurasi database, berkas unggahan warga, dan cache lokal tidak ikut terunggah, **kecuali** tema kustom:
+- `!desa/themes/`
+- `!desa/themes/mce_soputan/`
+- `!desa/themes/mce_soputan/**`
 
-Panduan pemasangan dan penggunaan OpenSID tersedia di [Panduan OpenSID](https://panduan.opendesa.id/id/opensid).
+---
 
-## 📑 Distribusi "VERSI PUBLIK (UMUM)" dan "VERSI PREMIUM":
+## Persyaratan & Instalasi Lokal
 
-- 'Versi Publik (UMUM)' merupakan perangkat lunak dengan akses terbatas terhadap fitur-fitur 'Versi Premium' selama 6 bulan.
-- 'Versi Premium' terus diperbarui berdasarkan umpan balik pengguna, mencakup perbaikan bug mingguan dan rilis fitur bulanan.
-- Setiap fitur dan peningkatan yang dirilis dalam 'Versi Premium' juga akan tersedia di 'Versi Publik (UMUM)', namun dengan penundaan selama 6 bulan.
-- Beberapa fitur tertentu tidak akan pernah dirilis di 'Versi Publik (UMUM)' dan hanya tersedia secara eksklusif bagi pengguna 'Versi Premium', sesuai kebijakan administrator.
+- **PHP** 8.1+ / 8.2+ (dengan ekstensi `mysqli`, `gd`, `mbstring`, `curl`, `zip`, `intl`)
+- **MySQL / MariaDB**
+- **Web Server** (Apache / Nginx / Laragon)
 
-## 📑 Hak Cipta dan Lisensi Tambahan:
+Langkah singkat:
+1. Clone repository ini pada branch `umum`.
+2. Salin atau sesuaikan konfigurasi desa di folder `desa/config/`.
+3. Aktifkan tema **`mce_soputan`** melalui panel admin OpenSID (**Admin Web → Tema**).
+4. Bersihkan cache aplikasi & view (`storage/framework/cache/data` dan `storage/framework/views`) setelah perubahan tema atau menu.
 
-- Pemegang hak cipta memiliki hak eksklusif dalam menentukan dan mengatur perbedaan antara 'Versi Publik (UMUM)' dan 'Versi Premium', termasuk akses fitur dan fungsi.
-- Pemegang hak cipta berwenang menetapkan aturan, kebijakan, dan jadwal pembaruan kedua versi tersebut sesuai dengan ketentuan GPL yang berlaku.
-- Perbedaan yang ditentukan oleh pemegang hak cipta bersifat final dan mengikat. Fitur eksklusif 'Versi Premium' tidak akan tersedia di 'Versi Publik (UMUM)'.
+---
 
-## 📑 HAK CIPTA, SYARAT, DAN KETENTUAN
+## Lisensi & Kredit
 
-Sistem Informasi Desa (SID) pertama kali dikembangkan oleh **Combine Resource Institution** sejak tahun 2009. Hak cipta awal dimiliki oleh Combine Resource Institution (http://lumbungkomunitas.net/).
-
-Sistem ini dikelola berdasarkan lisensi **GNU General Public License Versi 3** (http://www.gnu.org/licenses/gpl.html).
-
-**Versi GitHub ini dikembangkan sejak Mei 2016, gratis dan bebas dimanfaatkan serta dikembangkan oleh semua desa. Hak Cipta OpenSID kini dipegang oleh Perkumpulan Desa Digital Terbuka (https://opendesa.id), sebuah lembaga hukum yang dibentuk khusus untuk mengelola OpenSID.**
-
-## 💻 DEMO
-
-- **Demo Versi Publik OpenSID** dapat dicoba di: https://demosid.opendesa.id  
-  Modul admin: https://demosid.opendesa.id/index.php/siteman  
-  Username: `admin`, Password: `sid304`
-
-- **Demo Versi Premium OpenSID** dapat dicoba di: https://berputar.opendesa.id  
-  Modul admin: https://berputar.opendesa.id/index.php/siteman  
-  Username: `admin`, Password: `sid304`
-
-## 💬 FORUM
-
-Bergabunglah dengan [Forum Pengguna dan Pegiat OpenSID di Facebook](https://www.facebook.com/groups/komunitasopendesa) atau di [Telegram](https://t.me/komunitasopensidstop).  
-Forum ini bersifat informal, sebagai wadah berbagi informasi dan saling membantu dalam menggunakan dan mengembangkan OpenSID.
-
-## 🤝 KEMBANGKAN BERSAMA
-
-Laporkan masalah, usulan, atau permintaan pengembangan OpenSID melalui [issue GitHub](https://github.com/opensid/opensid/issues).  
-Kontribusi dari komunitas SID sangat dihargai, baik untuk dokumentasi di [Wiki OpenSID](https://github.com/OpenSID/OpenSID/wiki) maupun untuk _source code_ di [repo utama](https://github.com/OpenSID/OpenSID).
-
-## 💰 DONASI
-
-[![Backers on Open Collective](https://opencollective.com/OpenSID/backers/badge.svg)](#backers)
-[![Sponsors on Open Collective](https://opencollective.com/OpenSID/sponsors/badge.svg)](#sponsors)
-
-### 🧑 Pendukung
-
-Peduli OpenSID dan misi membangun desa? [Dukung OpenSID di sini](https://opencollective.com/OpenSID#backer).  
-<a href="https://opencollective.com/OpenSID#backers" target="_blank"><img src="https://opencollective.com/OpenSID/backers.svg?width=890"></a>
-
-> Atau donasi langsung melalui rekening bank. Info lengkap [di sini](https://opendesa.id/donasi).
-
-### ⭐️ Sponsor
-
-Apakah desa, lembaga, atau perusahaan Anda mendapat manfaat dari OpenSID?  
-Bantu kami mengembangkan OpenSID dengan [menjadi sponsor](https://opencollective.com/OpenSID#sponsor).  
-Logo sponsor Anda akan tampil di sini dengan tautan ke situs Anda.
-
-<a href="https://opencollective.com/OpenSID#backers" target="_blank"><img src="https://opencollective.com/OpenSID/sponsors.svg?width=890"></a>
-
-## 👨‍💻 KONTRIBUTOR
-
-Berikut adalah para kontributor luar biasa yang telah membantu mengembangkan OpenSID:
-
-[![Contributors](https://contrib.rocks/image?repo=OpenSID/OpenSID)](https://github.com/OpenSID/OpenSID/graphs/contributors)
+Proyek ini dibangun di atas **[OpenSID](https://github.com/OpenSID/OpenSID)** yang dirilis di bawah lisensi **GNU General Public License v3.0 (GPL-3.0)**.  
+Kustomisasi tema dan pengelolaan repository ini dipelihara oleh **Mitra Creative Environment**.
